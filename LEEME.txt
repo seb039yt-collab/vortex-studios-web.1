@@ -1,0 +1,6 @@
+VORTEX STUDIOS — actualización con logotipo oficial
+
+Sube/reemplaza index.html en la raíz del repositorio GitHub Pages.
+Sube también la carpeta assets con vortex-logo.png en su interior.
+No elimines robots.txt, sitemap.xml ni el archivo de verificación de Google.
+La página usa el logo en el encabezado, pie de página y favicon.
