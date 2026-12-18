@@ -1,0 +1,9 @@
+VORTEX STUDIOS - SITIO WEB
+
+Archivos:
+- index.html: página principal completa y adaptable a móviles.
+- robots.txt: permite el rastreo e indica el sitemap.
+- sitemap.xml: mapa del sitio para Google.
+
+Sube/reemplaza estos tres archivos en la raíz del repositorio seb039yt-collab/vortex-studios-web.1, en la rama principal configurada para GitHub Pages.
+No elimines el archivo HTML de verificación de Google.

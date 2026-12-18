@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seb039yt-collab.github.io/vortex-studios-web.1/sitemap.xml
