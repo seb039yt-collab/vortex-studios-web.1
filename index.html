@@ -81,12 +81,28 @@ section{padding:100px 0}.head{display:flex;justify-content:space-between;align-i
 footer{border-top:1px solid var(--line);padding:27px 0;color:#817b7b;font-size:10px;letter-spacing:.1em}.foot{display:flex;justify-content:space-between;gap:18px;align-items:center}.foot-brand{display:flex;align-items:center;gap:12px}.foot-logo{width:58px;height:48px;object-fit:contain}.foot b{color:#eee;letter-spacing:.16em}
 @media(max-width:800px){.navlinks{display:none;position:absolute;top:82px;left:0;right:0;padding:22px;background:#0d0d10;border-bottom:1px solid var(--line);flex-direction:column;gap:18px}.navlinks.open{display:flex}.menu{display:block}.navcta{display:none}.hero{min-height:630px}.hero:after{right:-20%;width:70%;opacity:.48}.head,.collabinner{align-items:flex-start;flex-direction:column}.about,.project{grid-template-columns:1fr;gap:25px}.poster{min-height:300px}.join{grid-template-columns:1fr}section{padding:76px 0}.contacts{grid-template-columns:1fr}}
 @media(max-width:440px){.wrap{width:calc(100% - 32px)}.brand{font-size:12px}.brand-logo{width:62px;height:54px}.hero p{font-size:14px}.actions .btn{width:100%}.foot{align-items:flex-start;flex-direction:column}}
+
+/* TEST INTERACTIVO DE PERSONAJES */
+.quiz-section{background:#0e0e11;border-block:1px solid var(--line)}
+.quiz-shell{border:1px solid #ffffff24;background:linear-gradient(145deg,#17171c,#101014);padding:clamp(22px,4vw,42px);max-width:900px;margin:auto}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;color:#aaa3a2;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.quiz-progress{height:4px;background:#ffffff18;margin:0 0 30px;overflow:hidden}.quiz-progress span{display:block;height:100%;width:0;background:var(--red2);transition:width .25s}
+.quiz-question{font-size:clamp(23px,4vw,34px);line-height:1.1;letter-spacing:-.035em;margin:0 0 22px}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-option{display:block;width:100%;text-align:left;padding:17px 18px;background:#0c0c0f;border:1px solid #ffffff24;color:#e9e4e2;font:inherit;font-size:14px;cursor:pointer;min-height:72px;transition:.18s}
+.quiz-option:hover,.quiz-option:focus-visible{border-color:var(--red2);background:#d51f2a18;outline:none;transform:translateY(-1px)}
+.quiz-controls{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:26px}
+.quiz-controls button{cursor:pointer}.quiz-secondary{background:transparent;border:1px solid #ffffff44;color:#ddd;padding:12px 16px;font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.quiz-result{display:none}.quiz-result h3{font-size:clamp(30px,5vw,48px);line-height:1;margin:12px 0 15px;letter-spacing:-.05em}.quiz-result p{color:#c2bbbb;max-width:680px}.quiz-result .result-note{font-size:12px;color:#999;margin-top:20px}.quiz-result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.quiz-empty{color:#aaa3a2;font-size:13px}
+@media(max-width:600px){.quiz-options{grid-template-columns:1fr}.quiz-option{min-height:60px}.quiz-top{align-items:flex-start;flex-direction:column}.quiz-controls{align-items:stretch}.quiz-controls .btn,.quiz-controls button{flex:1}}
+
 </style>
 </head>
 <body><div class="top"></div>
 <header><nav class="wrap">
 <a class="brand" href="#inicio"><img class="brand-logo" src="vortex-logo.png" alt="Logotipo oficial de VORTEX STUDIOS"><span>VORTEX STUDIOS<small>PRODUCCIÓN AUDIOVISUAL</small></span></a>
-<div class="navlinks" id="nav"><a href="#nosotros">Nosotros</a><a href="#proyectos">Proyectos</a><a href="#participa">Participa</a><a href="#contacto">Contacto</a></div>
+<div class="navlinks" id="nav"><a href="#nosotros">Nosotros</a><a href="#proyectos">Proyectos</a><a href="#participa">Participa</a><a href="#test-personaje">Test de personaje</a><a href="#contacto">Contacto</a></div>
 <a class="navcta" href="#participa">Únete al proyecto ↗</a><button class="menu" id="menu" aria-label="Abrir menú">☰</button>
 </nav></header>
 <main>
@@ -97,8 +113,27 @@ footer{border-top:1px solid var(--line);padding:27px 0;color:#817b7b;font-size:1
        src="a_dark_gritty_cinematic_movie_poster_style_image.png"
        alt="Póster conceptual de EL APOCALIPSIS: PROTOCOLO CERO">
   <span class="tag">Póster conceptual · En desarrollo</span>
-</div><div class="projectinfo"><div class="kicker">Proyecto cinematográfico</div><h3>EL APOCALIPSIS:<br>PROTOCOLO CERO</h3><<p>En medio de un apocalipsis zombi, Daniel Rojas emprende una desesperada búsqueda de su hermano mientras intenta sobrevivir a una ciudad devastada. Entre personas desconocidas, pérdidas y secretos relacionados con HELIX INDUSTRIES, descubrirá que sobrevivir puede ser mucho más difícil que mantenerse con vida. EL APOCALIPSIS: PROTOCOLO CERO es un largometraje independiente de terror, supervivencia y drama, actualmente en desarrollo por VORTEX STUDIOS.</p><div class="tags"><span>Terror</span><span>Supervivencia</span><span>Drama</span><span>Producción independiente</span></div><a class="btn" href="mailto:vortexstudioslatam@gmail.com?subject=Informaci%C3%B3n%20sobre%20EL%20APOCALIPSIS">Solicitar información ↗</a></div></article></div></section>
+</div><div class="projectinfo"><div class="kicker">Proyecto cinematográfico</div><h3>EL APOCALIPSIS:<br>PROTOCOLO CERO</h3><p>En medio de un apocalipsis zombi, Daniel Rojas emprende una desesperada búsqueda de su hermano mientras intenta sobrevivir a una ciudad devastada. Entre personas desconocidas, pérdidas y secretos relacionados con HELIX INDUSTRIES, descubrirá que sobrevivir puede ser mucho más difícil que mantenerse con vida. EL APOCALIPSIS: PROTOCOLO CERO es un largometraje independiente de terror, supervivencia y drama, actualmente en desarrollo por VORTEX STUDIOS.</p><div class="tags"><span>Terror</span><span>Supervivencia</span><span>Drama</span><span>Producción independiente</span></div><a class="btn" href="mailto:vortexstudioslatam@gmail.com?subject=Informaci%C3%B3n%20sobre%20EL%20APOCALIPSIS">Solicitar información ↗</a></div></article></div></section>
 <section id="participa"><div class="wrap"><div class="head"><div><div class="kicker">03 / Forma parte</div><h2>Tu talento puede<br>ser parte de esto.</h2></div><p>Buscamos personas comprometidas y creativas que quieran participar en el desarrollo de nuestros proyectos audiovisuales.</p></div><div class="join"><article><small>01 / ELENCO</small><h3>Actores y extras</h3><p>Personas interesadas en interpretar personajes, figuración y participar frente a cámara.</p></article><article><small>02 / PRODUCCIÓN</small><h3>Equipo técnico</h3><p>Apoyo en cámara, sonido, iluminación, producción, arte, maquillaje y detrás de cámaras.</p></article><article><small>03 / DIGITAL</small><h3>Artistas 3D y edición</h3><p>Personas con interés en Blender, efectos visuales, montaje, diseño y creación de ambientes.</p></article></div><div class="notice"><strong>Transparencia:</strong> la participación en esta etapa se plantea como voluntaria y no remunerada. Las condiciones, funciones, tiempos y necesidades se informarán claramente antes de cualquier participación. Los menores de edad requieren las autorizaciones y condiciones legales aplicables.</div><p style="margin-top:24px"><a class="btn" href="https://wa.me/573003770262?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20las%20convocatorias%20de%20VORTEX%20STUDIOS" target="_blank" rel="noopener">Consultar convocatorias por WhatsApp ↗</a></p></div></section>
+
+<section class="quiz-section" id="test-personaje"><div class="wrap">
+  <div class="head"><div><div class="kicker">04 / Experiencia interactiva</div><h2>¿Qué personaje<br>podrías interpretar?</h2></div><p>Responde ocho preguntas y descubre con qué personaje del reparto de EL APOCALIPSIS: PROTOCOLO CERO tienes mayor afinidad interpretativa.</p></div>
+  <div class="quiz-shell" id="character-quiz">
+    <div id="quiz-play">
+      <div class="quiz-top"><span id="quiz-counter">Pregunta 1 de 8</span><span>Test orientativo · VORTEX STUDIOS</span></div>
+      <div class="quiz-progress" aria-hidden="true"><span id="quiz-progress-fill"></span></div>
+      <h3 class="quiz-question" id="quiz-question">Cargando pregunta…</h3>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-controls"><button class="quiz-secondary" id="quiz-back" type="button" disabled>← Anterior</button><span class="quiz-empty" id="quiz-hint">Selecciona la respuesta que más se acerque a ti.</span></div>
+    </div>
+    <div class="quiz-result" id="quiz-result" aria-live="polite">
+      <div class="kicker">Tu afinidad interpretativa</div><h3 id="result-name"></h3><p id="result-description"></p>
+      <p class="result-note">Este resultado es recreativo y orientativo. No representa una asignación oficial ni garantiza un papel. La selección del elenco dependerá del proceso de casting y de las necesidades de producción.</p>
+      <div class="quiz-result-actions"><a class="btn" id="result-apply" href="https://wa.me/573003770262" target="_blank" rel="noopener">Consultar el casting ↗</a><button class="quiz-secondary" id="quiz-restart" type="button">Repetir test ↻</button></div>
+    </div>
+  </div>
+</div></section>
+
 <section class="collab"><div class="wrap collabinner"><div><div class="kicker">04 / Alianzas y apoyo</div><h2>Las grandes historias<br>se construyen en equipo.</h2><p>Estamos abiertos a conversar con marcas, emprendimientos y personas interesadas en apoyar el cine independiente mediante alianzas, patrocinios, servicios o colaboración.</p></div><a class="btn" href="mailto:vortexstudioslatam@gmail.com?subject=Alianzas%20y%20patrocinios">Hablemos de colaborar ↗</a></div></section>
 <section id="contacto"><div class="wrap"><div class="head"><div><div class="kicker">05 / Contacto</div><h2>Hagamos algo<br>que valga la pena.</h2></div><p>¿Quieres participar, proponer una alianza o conocer más sobre nuestros proyectos? Escríbenos.</p></div><div class="contacts"><div class="contact"><small>Correo electrónico</small><a href="mailto:vortexstudioslatam@gmail.com">vortexstudioslatam@gmail.com</a><p>Consultas, propuestas y colaboraciones.</p></div><div class="contact"><small>WhatsApp</small><a href="https://wa.me/573003770262" target="_blank" rel="noopener">+57 300 377 0262</a><p>Convocatorias e información del proyecto.</p></div></div></div></section><div class="contact">
 <small>Redes oficiales</small>
@@ -110,6 +145,50 @@ footer{border-top:1px solid var(--line);padding:27px 0;color:#817b7b;font-size:1
 </div>
 </div>
 </main><footer><div class="wrap foot"><div class="foot-brand"><img class="foot-logo" src="vortex-logo.png" alt=""><b>VORTEX STUDIOS</b></div><span>© <span id="year">2026</span> VORTEX STUDIOS. Todos los derechos reservados.</span><span>Historias que sobreviven.</span></div></footer>
-<script>const m=document.getElementById('menu'),n=document.getElementById('nav');m.addEventListener('click',()=>{n.classList.toggle('open');m.textContent=n.classList.contains('open')?'×':'☰'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');m.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<script>
+const m=document.getElementById('menu'),n=document.getElementById('nav');
+m.addEventListener('click',()=>{n.classList.toggle('open');m.textContent=n.classList.contains('open')?'×':'☰'});
+n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');m.textContent='☰'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// Cada alternativa suma afinidad al personaje asociado. Los perfiles no sustituyen el casting oficial.
+const quizQuestions=[
+ {q:'Cuando todo se sale de control, ¿cómo reaccionas primero?',a:[['Intento ayudar y mantener a todos a salvo.','daniel'],['Observo, pienso y guardo mis cartas.','mara'],['Tomo el mando y organizo al grupo.','vargas'],['Me concentro en sobrevivir y adaptarme.','sujeto']]},
+ {q:'¿Qué tipo de escena te gustaría interpretar?',a:[['Una decisión difícil que pone a prueba mis emociones.','camila'],['Un momento lleno de tensión y secretos.','mara'],['Una escena de acción y presión extrema.','andres'],['Una escena dramática e íntima.','elena']]},
+ {q:'¿Qué cualidad te representa más?',a:[['Lealtad, incluso cuando todo parece perdido.','marcos'],['Curiosidad y necesidad de descubrir la verdad.','valeria'],['Disciplina y sentido del deber.','vargas'],['Resistencia ante situaciones límite.','nicolas']]},
+ {q:'Si alguien del grupo oculta información importante…',a:[['Intentaría entender sus motivos antes de juzgar.','mara'],['Exigiría la verdad para proteger a todos.','daniel'],['Mantendría la calma y evaluaría el riesgo.','herrera'],['No confiaría fácilmente y estaría alerta.','ricardo']]},
+ {q:'¿Qué ambiente te atrae más como intérprete?',a:[['Supervivencia en una ciudad devastada.','esteban'],['Un entorno de investigación y misterio.','ortega'],['Una situación de peligro con decisiones rápidas.','laura'],['Un drama humano marcado por la pérdida.','teresa']]},
+ {q:'¿Cómo te gustaría que el público recordara tu actuación?',a:[['Por su humanidad y valentía.','daniel'],['Por su misterio y contradicciones.','mara'],['Por su fuerza y protección hacia otros.','marcos'],['Por una presencia inquietante e impredecible.','sujeto']]},
+ {q:'Ante una amenaza, ¿qué papel asumirías?',a:[['Proteger a quienes no pueden defenderse.','andres'],['Buscar una salida usando la inteligencia.','valeria'],['Coordinar al equipo y actuar con firmeza.','vargas'],['Analizar lo ocurrido para encontrar respuestas.','herrera']]},
+ {q:'¿Qué conflicto te interesa explorar en una historia?',a:[['La esperanza cuando parece que no queda nada.','elena'],['La culpa, los secretos y las consecuencias.','ricardo'],['El miedo y la lucha por seguir adelante.','nicolas'],['La empatía y el cuidado en medio del caos.','camila']]}
+];
+const characterProfiles={
+ daniel:{name:'Daniel Rojas',desc:'Tu afinidad apunta a un personaje cercano, empático y decidido a ayudar, incluso cuando el miedo y las pérdidas lo ponen al límite. Daniel es el protagonista de 18 años que intenta salvar a los demás y no deja de luchar por quienes le importan.'},
+ mara:{name:'Mara Vidal',desc:'Tu afinidad apunta a un personaje reservado, observador y lleno de contradicciones. Mara está vinculada a HELIX INDUSTRIES y sus decisiones nacen de un conflicto personal; su historia cruza secretos, confianza y sentimientos.'},
+ camila:{name:'Camila',desc:'Tus respuestas sugieren afinidad con una interpretación centrada en la sensibilidad, las relaciones humanas y las decisiones emocionales. Explora cómo expresar vulnerabilidad y fortaleza en una situación límite.'},
+ andres:{name:'Andrés Rojas',desc:'Tus respuestas sugieren afinidad con un personaje que exige energía, determinación y reacción ante el peligro. Tu reto interpretativo sería transmitir tensión y decisión de forma creíble.'},
+ elena:{name:'Elena Rojas',desc:'Tus respuestas sugieren afinidad con una interpretación de tono íntimo y dramático. El foco estaría en expresar emociones personales y el impacto humano de los acontecimientos.'},
+ marcos:{name:'Marcos Salcedo',desc:'Tus respuestas sugieren afinidad con un personaje de presencia firme y protectora. Tu reto sería comunicar confianza, tensión y fortaleza sin perder los matices emocionales.'},
+ nicolas:{name:'Nicolás Pardo',desc:'Tus respuestas sugieren afinidad con un personaje que debe desenvolverse bajo presión y adaptarse a circunstancias cambiantes. La interpretación puede apoyarse en reacciones naturales y tensión contenida.'},
+ valeria:{name:'Valeria Méndez',desc:'Tus respuestas sugieren afinidad con una interpretación observadora e inteligente, donde los silencios, las dudas y la búsqueda de respuestas pueden tener tanto peso como el diálogo.'},
+ herrera:{name:'Dr. Alejandro Herrera',desc:'Tus respuestas sugieren afinidad con un personaje que requiere transmitir análisis, tensión y conflicto interno. Tu reto sería sostener una interpretación contenida y creíble.'},
+ ricardo:{name:'Ricardo Montenegro',desc:'Tus respuestas sugieren afinidad con un personaje de presencia fuerte y decisiones difíciles de leer. El reto interpretativo estaría en trabajar la autoridad, el control y la ambigüedad.'},
+ sujeto:{name:'Sujeto Cero',desc:'Tus respuestas sugieren afinidad con una interpretación física y expresiva, capaz de comunicar inquietud y misterio a través de gestos, movimiento y presencia.'},
+ vargas:{name:'Sargento Julián Vargas',desc:'Tus respuestas sugieren afinidad con un personaje disciplinado y resolutivo. Tu reto sería proyectar autoridad y control sin perder naturalidad bajo presión.'},
+ laura:{name:'Laura Cárdenas',desc:'Tus respuestas sugieren afinidad con un personaje que debe reaccionar con rapidez y mantener la atención en medio del peligro. La tensión y la claridad de intención serán importantes.'},
+ teresa:{name:'Teresa Molina',desc:'Tus respuestas sugieren afinidad con una interpretación humana y emocional, donde la empatía y las reacciones ante la pérdida pueden dar profundidad a las escenas.'},
+ esteban:{name:'Esteban Ruiz',desc:'Tus respuestas sugieren afinidad con un personaje que debe adaptarse a un entorno hostil. Tu reto sería transmitir supervivencia, alerta y determinación de manera convincente.'},
+ ortega:{name:'Dr. Samuel Ortega',desc:'Tus respuestas sugieren afinidad con un personaje relacionado con la búsqueda de respuestas y el misterio. Tu reto sería sostener una interpretación analítica, precisa y llena de tensión.'}
+};
+let questionIndex=0,answers=[];
+const questionEl=document.getElementById('quiz-question'),optionsEl=document.getElementById('quiz-options'),counterEl=document.getElementById('quiz-counter'),progressEl=document.getElementById('quiz-progress-fill'),backBtn=document.getElementById('quiz-back');
+function renderQuestion(){const item=quizQuestions[questionIndex];counterEl.textContent=`Pregunta ${questionIndex+1} de ${quizQuestions.length}`;progressEl.style.width=`${(questionIndex/quizQuestions.length)*100}%`;questionEl.textContent=item.q;optionsEl.replaceChildren();item.a.forEach(([label,characterId],i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=label;b.setAttribute('aria-pressed',answers[questionIndex]===characterId?'true':'false');if(answers[questionIndex]===characterId){b.style.borderColor='var(--red2)';b.style.background='#d51f2a18'}b.addEventListener('click',()=>{answers[questionIndex]=characterId;if(questionIndex<quizQuestions.length-1){questionIndex++;renderQuestion()}else showResult()});optionsEl.appendChild(b)});backBtn.disabled=questionIndex===0;}
+backBtn.addEventListener('click',()=>{if(questionIndex>0){questionIndex--;renderQuestion()}});
+function showResult(){const scores={};answers.forEach(id=>scores[id]=(scores[id]||0)+1);const winner=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]||Object.keys(characterProfiles).indexOf(a)-Object.keys(characterProfiles).indexOf(b))[0];const profile=characterProfiles[winner];document.getElementById('quiz-play').style.display='none';const result=document.getElementById('quiz-result');result.style.display='block';document.getElementById('result-name').textContent=profile.name;document.getElementById('result-description').textContent=profile.desc;document.getElementById('result-apply').href='https://wa.me/573003770262?text='+encodeURIComponent('Hola, realicé el test orientativo de VORTEX STUDIOS y mi resultado fue '+profile.name+'. Quisiera recibir información sobre el proceso de casting de EL APOCALIPSIS: PROTOCOLO CERO.');progressEl.style.width='100%';}
+document.getElementById('quiz-restart').addEventListener('click',()=>{questionIndex=0;answers=[];document.getElementById('quiz-result').style.display='none';document.getElementById('quiz-play').style.display='block';renderQuestion()});
+renderQuestion();
+</script>
+
 </body></html>
 
