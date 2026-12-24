@@ -152,41 +152,60 @@ m.addEventListener('click',()=>{n.classList.toggle('open');m.textContent=n.class
 n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');m.textContent='☰'}));
 document.getElementById('year').textContent=new Date().getFullYear();
 
-// Cada alternativa suma afinidad al personaje asociado. Los perfiles no sustituyen el casting oficial.
+// Test orientativo: cada respuesta suma un punto al personaje asociado.
 const quizQuestions=[
- {q:'Cuando todo se sale de control, ¿cómo reaccionas primero?',a:[['Intento ayudar y mantener a todos a salvo.','daniel'],['Observo, pienso y guardo mis cartas.','mara'],['Tomo el mando y organizo al grupo.','vargas'],['Me concentro en sobrevivir y adaptarme.','sujeto']]},
- {q:'¿Qué tipo de escena te gustaría interpretar?',a:[['Una decisión difícil que pone a prueba mis emociones.','camila'],['Un momento lleno de tensión y secretos.','mara'],['Una escena de acción y presión extrema.','andres'],['Una escena dramática e íntima.','elena']]},
- {q:'¿Qué cualidad te representa más?',a:[['Lealtad, incluso cuando todo parece perdido.','marcos'],['Curiosidad y necesidad de descubrir la verdad.','valeria'],['Disciplina y sentido del deber.','vargas'],['Resistencia ante situaciones límite.','nicolas']]},
- {q:'Si alguien del grupo oculta información importante…',a:[['Intentaría entender sus motivos antes de juzgar.','mara'],['Exigiría la verdad para proteger a todos.','daniel'],['Mantendría la calma y evaluaría el riesgo.','herrera'],['No confiaría fácilmente y estaría alerta.','ricardo']]},
- {q:'¿Qué ambiente te atrae más como intérprete?',a:[['Supervivencia en una ciudad devastada.','esteban'],['Un entorno de investigación y misterio.','ortega'],['Una situación de peligro con decisiones rápidas.','laura'],['Un drama humano marcado por la pérdida.','teresa']]},
- {q:'¿Cómo te gustaría que el público recordara tu actuación?',a:[['Por su humanidad y valentía.','daniel'],['Por su misterio y contradicciones.','mara'],['Por su fuerza y protección hacia otros.','marcos'],['Por una presencia inquietante e impredecible.','sujeto']]},
- {q:'Ante una amenaza, ¿qué papel asumirías?',a:[['Proteger a quienes no pueden defenderse.','andres'],['Buscar una salida usando la inteligencia.','valeria'],['Coordinar al equipo y actuar con firmeza.','vargas'],['Analizar lo ocurrido para encontrar respuestas.','herrera']]},
- {q:'¿Qué conflicto te interesa explorar en una historia?',a:[['La esperanza cuando parece que no queda nada.','elena'],['La culpa, los secretos y las consecuencias.','ricardo'],['El miedo y la lucha por seguir adelante.','nicolas'],['La empatía y el cuidado en medio del caos.','camila']]}
+ {q:"Cuando una situación se vuelve peligrosa, ¿cuál suele ser tu primera reacción?",a:[
+ ["Ayudar a quien esté en peligro, aunque yo también tenga miedo.","daniel"],["Observar en silencio antes de revelar lo que pienso.","mara"],["Organizar a las personas y establecer prioridades.","vargas"],["Buscar una salida práctica usando lo que tengo a mano.","marcos"]]},
+ {q:"¿Qué conflicto te gustaría explorar como intérprete?",a:[
+ ["La lucha entre la culpa y la necesidad de contar la verdad.","valeria"],["Proteger a alguien querido mientras todo se derrumba.","camila"],["Mantener el control y proteger los intereses de una organización.","ricardo"],["Descubrir qué ocurrió realmente en un experimento.","herrera"]]},
+ {q:"¿Cómo reaccionas cuando alguien cercano desaparece?",a:[
+ ["No dejo de buscarlo; la esperanza me mantiene en movimiento.","andres"],["Intento conseguir información y documentar lo que sucede.","laura"],["Me aferro a la familia y a los vínculos que todavía quedan.","elena"],["Busco refugio y trato de proteger a quienes están conmigo.","teresa"]]},
+ {q:"¿Qué herramienta interpretativa te interesa más?",a:[
+ ["Expresar miedo real, vulnerabilidad y valentía a pesar del pánico.","daniel"],["Transmitir secretos y emociones contradictorias con miradas y silencios.","mara"],["Mostrar disciplina, autoridad y responsabilidad bajo presión.","vargas"],["Comunicar misterio e inquietud principalmente con el cuerpo y los gestos.","sujeto"]]},
+ {q:"Ante una verdad que puede destruir la confianza del grupo, ¿qué harías?",a:[
+ ["La revelaría porque los demás merecen saberlo.","esteban"],["Mediría las consecuencias antes de hablar.","valeria"],["Intentaría proteger a las personas afectadas por esa verdad.","camila"],["Usaría la información para conservar mi posición y mis objetivos.","ricardo"]]},
+ {q:"¿En qué entorno te sentirías más cómodo interpretando?",a:[
+ ["Un taller, una calle devastada o una situación de supervivencia práctica.","marcos"],["Un laboratorio donde cada detalle puede revelar algo terrible.","ortega"],["Un punto de evacuación con decisiones rápidas y presión colectiva.","vargas"],["Una escena civil de refugio, miedo y solidaridad.","teresa"]]},
+ {q:"¿Qué rasgo te gustaría que el público percibiera en tu personaje?",a:[
+ ["Lealtad y determinación incluso cuando está asustado.","nicolas"],["Inteligencia, reserva y capacidad de analizar lo que ocurre.","herrera"],["La tensión de alguien que intenta registrar y comunicar el desastre.","laura"],["Una presencia extraña, persistente y difícil de comprender.","sujeto"]]},
+ {q:"¿Qué clase de escena dramática te atrae más?",a:[
+ ["Una relación familiar marcada por la ausencia y la esperanza.","andres"],["Una búsqueda emocional por una madre desaparecida.","elena"],["Una decisión que mezcla afecto, secretos y una posible traición.","mara"],["Un joven que intenta sobrevivir y se enfrenta al costo de la pérdida.","nicolas"]]}
 ];
 const characterProfiles={
- daniel:{name:'Daniel Rojas',desc:'Tu afinidad apunta a un personaje cercano, empático y decidido a ayudar, incluso cuando el miedo y las pérdidas lo ponen al límite. Daniel es el protagonista de 18 años que intenta salvar a los demás y no deja de luchar por quienes le importan.'},
- mara:{name:'Mara Vidal',desc:'Tu afinidad apunta a un personaje reservado, observador y lleno de contradicciones. Mara está vinculada a HELIX INDUSTRIES y sus decisiones nacen de un conflicto personal; su historia cruza secretos, confianza y sentimientos.'},
- camila:{name:'Camila',desc:'Tus respuestas sugieren afinidad con una interpretación centrada en la sensibilidad, las relaciones humanas y las decisiones emocionales. Explora cómo expresar vulnerabilidad y fortaleza en una situación límite.'},
- andres:{name:'Andrés Rojas',desc:'Tus respuestas sugieren afinidad con un personaje que exige energía, determinación y reacción ante el peligro. Tu reto interpretativo sería transmitir tensión y decisión de forma creíble.'},
- elena:{name:'Elena Rojas',desc:'Tus respuestas sugieren afinidad con una interpretación de tono íntimo y dramático. El foco estaría en expresar emociones personales y el impacto humano de los acontecimientos.'},
- marcos:{name:'Marcos Salcedo',desc:'Tus respuestas sugieren afinidad con un personaje de presencia firme y protectora. Tu reto sería comunicar confianza, tensión y fortaleza sin perder los matices emocionales.'},
- nicolas:{name:'Nicolás Pardo',desc:'Tus respuestas sugieren afinidad con un personaje que debe desenvolverse bajo presión y adaptarse a circunstancias cambiantes. La interpretación puede apoyarse en reacciones naturales y tensión contenida.'},
- valeria:{name:'Valeria Méndez',desc:'Tus respuestas sugieren afinidad con una interpretación observadora e inteligente, donde los silencios, las dudas y la búsqueda de respuestas pueden tener tanto peso como el diálogo.'},
- herrera:{name:'Dr. Alejandro Herrera',desc:'Tus respuestas sugieren afinidad con un personaje que requiere transmitir análisis, tensión y conflicto interno. Tu reto sería sostener una interpretación contenida y creíble.'},
- ricardo:{name:'Ricardo Montenegro',desc:'Tus respuestas sugieren afinidad con un personaje de presencia fuerte y decisiones difíciles de leer. El reto interpretativo estaría en trabajar la autoridad, el control y la ambigüedad.'},
- sujeto:{name:'Sujeto Cero',desc:'Tus respuestas sugieren afinidad con una interpretación física y expresiva, capaz de comunicar inquietud y misterio a través de gestos, movimiento y presencia.'},
- vargas:{name:'Sargento Julián Vargas',desc:'Tus respuestas sugieren afinidad con un personaje disciplinado y resolutivo. Tu reto sería proyectar autoridad y control sin perder naturalidad bajo presión.'},
- laura:{name:'Laura Cárdenas',desc:'Tus respuestas sugieren afinidad con un personaje que debe reaccionar con rapidez y mantener la atención en medio del peligro. La tensión y la claridad de intención serán importantes.'},
- teresa:{name:'Teresa Molina',desc:'Tus respuestas sugieren afinidad con una interpretación humana y emocional, donde la empatía y las reacciones ante la pérdida pueden dar profundidad a las escenas.'},
- esteban:{name:'Esteban Ruiz',desc:'Tus respuestas sugieren afinidad con un personaje que debe adaptarse a un entorno hostil. Tu reto sería transmitir supervivencia, alerta y determinación de manera convincente.'},
- ortega:{name:'Dr. Samuel Ortega',desc:'Tus respuestas sugieren afinidad con un personaje relacionado con la búsqueda de respuestas y el misterio. Tu reto sería sostener una interpretación analítica, precisa y llena de tensión.'}
+ daniel:{name:"Daniel Rojas",desc:"Protagonista de 18 años, huérfano y sin entrenamiento policial ni militar. Es observador, noble y empático; puede ser impulsivo cuando alguien está en peligro. Su valentía consiste en seguir adelante a pesar del miedo."},
+ mara:{name:"Mara Vidal",desc:"Personaje vinculado externamente a HELIX. Su hermano está retenido por la compañía y ese conflicto la lleva a tomar decisiones que ponen a prueba la confianza del grupo. Su historia cruza secretos, sentimientos por Daniel, una traición y una desaparición cuyo desenlace permanece sin confirmar."},
+ camila:{name:"Camila Torres",desc:"Estudiante de enfermería de 22 años. Inteligente, amable y decidida; tiene conocimientos básicos de primeros auxilios y trata de ayudar incluso cuando siente miedo. Busca a su madre, Elena."},
+ andres:{name:"Andrés Rojas",desc:"Hermano mayor de Daniel, de 26 años. Prácticamente crió y protegió a Daniel. Desapareció antes del brote y su situación real sigue sin resolverse; está conectado con HELIX mediante archivos y registros."},
+ elena:{name:"Elena Rojas",desc:"Madre de Camila, de 45 años. Desaparece durante el brote y su destino impulsa parte de la búsqueda de Camila."},
+ marcos:{name:"Marcos Salcedo",desc:"Superviviente de 35 años, trabajador de mantenimiento y antiguo conductor. Es práctico, desconfiado y leal; sabe reparar vehículos y utilizar herramientas. Desarrolla una dinámica protectora con Daniel."},
+ nicolas:{name:"Nicolás Pardo",desc:"Joven superviviente de 19 años que se une temporalmente al grupo. Su historia permite mostrar el costo humano de sobrevivir en una ciudad colapsada."},
+ valeria:{name:"Valeria Méndez",desc:"Exinvestigadora de HELIX de 25 años. Inteligente, reservada y observadora, conoce parte del Proyecto REGENESIS. Abandonó la compañía tras descubrir las consecuencias irreversibles de los experimentos, pero no ha contado todo lo que sabe."},
+ herrera:{name:"Dr. Alejandro Herrera",desc:"Director científico de REGENESIS, de 48 años. Inteligente, reservado y culpable; conoce los ensayos y los expedientes de pacientes. Conserva pruebas que podrían demostrar la responsabilidad de HELIX."},
+ ricardo:{name:"Ricardo Montenegro",desc:"Director ejecutivo de HELIX INDUSTRIES, de 52 años y antagonista principal. Frío, calculador y manipulador, busca proteger la compañía y conservar REGENESIS a cualquier costo."},
+ sujeto:{name:"Sujeto Cero",desc:"Identidad desconocida. Primer paciente que sobrevivió a una fase experimental avanzada de REGENESIS. Es más resistente que los infectados comunes y conserva fragmentos de memoria o reflejos humanos."},
+ vargas:{name:"Sargento Julián Vargas",desc:"Militar de 39 años encargado de coordinar un punto de evacuación. Representa los intentos institucionales de contener la emergencia."},
+ laura:{name:"Laura Cárdenas",desc:"Periodista de 29 años que documenta el comienzo del desastre y puede aparecer en transmisiones informativas."},
+ teresa:{name:"Teresa Molina",desc:"Mujer de 56 años que protege a varios civiles en una vivienda y ofrece refugio temporal al grupo."},
+ esteban:{name:"Esteban Ruiz",desc:"Antiguo guardia de seguridad de HELIX, de 31 años. Puede aportar información sobre los protocolos internos y la seguridad de las instalaciones."},
+ ortega:{name:"Dr. Samuel Ortega",desc:"Médico de 42 años que aparece en una grabación de laboratorio y ayuda a ampliar el contexto de los ensayos."}
 };
 let questionIndex=0,answers=[];
-const questionEl=document.getElementById('quiz-question'),optionsEl=document.getElementById('quiz-options'),counterEl=document.getElementById('quiz-counter'),progressEl=document.getElementById('quiz-progress-fill'),backBtn=document.getElementById('quiz-back');
-function renderQuestion(){const item=quizQuestions[questionIndex];counterEl.textContent=`Pregunta ${questionIndex+1} de ${quizQuestions.length}`;progressEl.style.width=`${(questionIndex/quizQuestions.length)*100}%`;questionEl.textContent=item.q;optionsEl.replaceChildren();item.a.forEach(([label,characterId],i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=label;b.setAttribute('aria-pressed',answers[questionIndex]===characterId?'true':'false');if(answers[questionIndex]===characterId){b.style.borderColor='var(--red2)';b.style.background='#d51f2a18'}b.addEventListener('click',()=>{answers[questionIndex]=characterId;if(questionIndex<quizQuestions.length-1){questionIndex++;renderQuestion()}else showResult()});optionsEl.appendChild(b)});backBtn.disabled=questionIndex===0;}
-backBtn.addEventListener('click',()=>{if(questionIndex>0){questionIndex--;renderQuestion()}});
-function showResult(){const scores={};answers.forEach(id=>scores[id]=(scores[id]||0)+1);const winner=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]||Object.keys(characterProfiles).indexOf(a)-Object.keys(characterProfiles).indexOf(b))[0];const profile=characterProfiles[winner];document.getElementById('quiz-play').style.display='none';const result=document.getElementById('quiz-result');result.style.display='block';document.getElementById('result-name').textContent=profile.name;document.getElementById('result-description').textContent=profile.desc;document.getElementById('result-apply').href='https://wa.me/573003770262?text='+encodeURIComponent('Hola, realicé el test orientativo de VORTEX STUDIOS y mi resultado fue '+profile.name+'. Quisiera recibir información sobre el proceso de casting de EL APOCALIPSIS: PROTOCOLO CERO.');progressEl.style.width='100%';}
-document.getElementById('quiz-restart').addEventListener('click',()=>{questionIndex=0;answers=[];document.getElementById('quiz-result').style.display='none';document.getElementById('quiz-play').style.display='block';renderQuestion()});
+const questionEl=document.getElementById("quiz-question"),optionsEl=document.getElementById("quiz-options"),counterEl=document.getElementById("quiz-counter"),progressEl=document.getElementById("quiz-progress-fill"),backBtn=document.getElementById("quiz-back");
+let alternativesEl=document.getElementById("result-alternatives");
+if(!alternativesEl){alternativesEl=document.createElement("p");alternativesEl.id="result-alternatives";document.getElementById("result-description").insertAdjacentElement("afterend",alternativesEl);}
+function renderQuestion(){
+ const item=quizQuestions[questionIndex];counterEl.textContent="Pregunta "+(questionIndex+1)+" de "+quizQuestions.length;progressEl.style.width=(questionIndex/quizQuestions.length*100)+"%";questionEl.textContent=item.q;optionsEl.replaceChildren();
+ item.a.forEach(([label,id])=>{const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=label;b.setAttribute("aria-pressed",answers[questionIndex]===id?"true":"false");if(answers[questionIndex]===id){b.style.borderColor="var(--red2)";b.style.background="#d51f2a18";}b.addEventListener("click",()=>{answers[questionIndex]=id;if(questionIndex<quizQuestions.length-1){questionIndex++;renderQuestion();}else showResult();});optionsEl.appendChild(b);});
+ backBtn.disabled=questionIndex===0;document.getElementById("quiz-hint").textContent="Selecciona la respuesta que más se acerque a ti.";
+}
+backBtn.addEventListener("click",()=>{if(questionIndex>0){questionIndex--;renderQuestion();}});
+function showResult(){
+ const scores={};answers.forEach(id=>scores[id]=(scores[id]||0)+1);const order=Object.keys(characterProfiles);const ranked=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]||order.indexOf(a)-order.indexOf(b));const winner=ranked[0],profile=characterProfiles[winner],best=scores[winner];
+ document.getElementById("quiz-play").style.display="none";document.getElementById("quiz-result").style.display="block";document.getElementById("result-name").textContent=profile.name;document.getElementById("result-description").textContent=profile.desc;
+ const secondary=ranked.slice(1).filter(id=>scores[id]>=best-1).slice(0,2);alternativesEl.textContent=secondary.length?"También muestras afinidad con: "+secondary.map(id=>characterProfiles[id].name+" ("+scores[id]+"/8)").join(" · ")+".":"Tus respuestas muestran una afinidad principal clara en este test.";
+ document.getElementById("result-apply").href="https://wa.me/573003770262?text="+encodeURIComponent("Hola, realicé el test orientativo de VORTEX STUDIOS. Mi resultado principal fue "+profile.name+". Quisiera recibir información sobre el proceso de casting de EL APOCALIPSIS: PROTOCOLO CERO.");progressEl.style.width="100%";
+}
+document.getElementById("quiz-restart").addEventListener("click",()=>{questionIndex=0;answers=[];document.getElementById("quiz-result").style.display="none";document.getElementById("quiz-play").style.display="block";renderQuestion();});
 renderQuestion();
 </script>
 
